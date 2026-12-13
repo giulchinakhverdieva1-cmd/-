@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>წიგნის სამყარო</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=FiraGO:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --purple: #7655d9;
+    --pink: #ff8db3;
+    --yellow: #ffd66b;
+    --blue: #75c9ef;
+    --green: #76d7ad;
+    --dark: #34304c;
+    --light: #f7f5ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'FiraGO', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    transition: .3s;
+}
+
+header {
+    background: linear-gradient(120deg,#7755d9,#ad82ec);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    font-size: 30px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+.hero {
+    padding: 55px 8%;
+    background: linear-gradient(120deg,#fce3f0,#e8e0ff,#dff5ff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(28px,4vw,43px);
+    color: #6042b9;
+    margin-bottom: 17px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero-art {
+    font-size: 105px;
+    text-align: center;
+    min-width: 130px;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 22px;
+    color: #6042b9;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.level-card {
+    padding: 25px;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: .25s;
+    border: 3px solid transparent;
+    text-align: center;
+}
+
+.level-card:hover {
+    transform: translateY(-6px);
+}
+
+.level-card.active {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+}
+
+.level-card h3 {
+    margin: 12px 0;
+}
+
+.level-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.easy { background: #dff8ec; }
+.medium { background: #fff0ce; }
+.hard { background: #f9e1ef; }
+
+.level-icon {
+    font-size: 40px;
+}
+
+.book-area {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 22px;
+    align-items: start;
+}
+
+.book {
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 5px 20px #46317b12;
+}
+
+.book h2 {
+    color: #6848c2;
+    margin-bottom: 10px;
+}
+
+.book-info {
+    color: #999;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+#readingText {
+    font-size: 19px;
+    line-height: 1.9;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    transition: .2s;
+}
+
+#readingText p {
+    margin-bottom: 13px;
+}
+
+.word {
+    color: #704cc8;
+    font-weight: 700;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+
+.word:hover {
+    background: #eee7ff;
+}
+
+.glossary {
+    background: #f1edff;
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.glossary strong {
+    color: #6848c2;
+}
+
+.glossary p {
+    margin-top: 7px;
+}
+
+.controls {
+    background: white;
+    padding: 23px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #46317b12;
+}
+
+.controls h3 {
+    margin-bottom: 18px;
+    color: #6848c2;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #7655d9;
+}
+
+.color-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+}
+
+button {
+    font-family: inherit;
+}
+
+.primary-btn {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #5537b5;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #eee8ff;
+    color: #6848c2;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.quiz-section {
+    margin-top: 30px;
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 5px 20px #46317b12;
+}
+
+.quiz-section h2 {
+    color: #6848c2;
+    margin-bottom: 20px;
+}
+
+.question {
+    background: #f8f6ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.question h3 {
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.answers {
+    display: grid;
+    gap: 10px;
+}
+
+.answer {
+    text-align: left;
+    background: white;
+    border: 2px solid #e8e1fa;
+    padding: 13px;
+    border-radius: 11px;
+    cursor: pointer;
+    color: var(--dark);
+    font-size: 15px;
+}
+
+.answer:hover {
+    border-color: var(--purple);
+    background: #f2edff;
+}
+
+.answer.correct {
+    background: #dcf8e9;
+    border-color: #54bd84;
+}
+
+.answer.wrong {
+    background: #ffe5e9;
+    border-color: #ef8298;
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.feedback {
+    margin-top: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.hint {
+    background: #fff6d9;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 13px;
+    display: none;
+    line-height: 1.6;
+}
+
+.hint-btn {
+    background: #fff0bf;
+    color: #80601a;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 13px;
+    font-weight: 600;
+}
+
+.progress-area {
+    background: linear-gradient(120deg,#e8e0ff,#e0f5ff);
+    padding: 28px;
+    border-radius: 22px;
+    margin-top: 30px;
+}
+
+.progress-area h2 {
+    color: #6042b9;
+    margin-bottom: 20px;
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.progress-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+}
+
+.progress-card strong {
+    display: block;
+    font-size: 27px;
+    color: #7655d9;
+    margin-bottom: 6px;
+}
+
+.progress-bar {
+    height: 14px;
+    background: #ddd5f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#7655d9,#ff8db3);
+    transition: .4s;
+}
+
+.badge {
+    display: inline-block;
+    background: #fff0bf;
+    padding: 10px 17px;
+    border-radius: 30px;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+footer {
+    background: #5942a5;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:850px) {
+    .book-area {
+        grid-template-columns: 1fr;
+    }
+
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .controls h3 {
+        grid-column: 1/-1;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 35px 6%;
+    }
+
+    .hero-art {
+        font-size: 60px;
+        min-width: 70px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .book {
+        padding: 17px;
+    }
+
+    .controls {
+        display: block;
+    }
+
+    .progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #readingText {
+        padding: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 წიგნის სამყარო</div>
+
+    <nav>
+        <a href="#home">მთავარი</a>
+        <a href="#library">წიგნების ბიბლიოთეკა</a>
+        <a href="#quiz">დავალებები</a>
+        <a href="#progress">ჩემი პროგრესი</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>მოგესალმები წიგნების ჯადოსნურ სამყაროში! 🌈</h1>
+        <p>
+            აქ ყოველი წიგნი ახალ თავგადასავალს გპირდება!
+            აირჩიე შენთვის სასურველი მოთხრობა, წაიკითხე,
+            ამოხსენი საინტერესო დავალებები და აღმოაჩინე,
+            რამდენად კარგად გესმის წაკითხული.
+        </p>
+        <br>
+        <a href="#library">
+            <button class="primary-btn">დავიწყოთ კითხვა! ✨</button>
+        </a>
+    </div>
+
+    <div class="hero-art">📖🦋</div>
+</section>
+
+<main class="container" id="library">
+
+<h2 class="section-title">🌟 აირჩიე შენი კითხვის დონე</h2>
+
+<div class="levels">
+
+    <div class="level-card easy active" onclick="selectLevel('easy')">
+        <div class="level-icon">🐣</div>
+        <h3>მარტივი</h3>
+        <p>მოკლე წინადადებები და მარტივი სიტყვები.
+        შესაფერისია დამწყები მკითხველებისთვის.</p>
+    </div>
+
+    <div class="level-card medium" onclick="selectLevel('medium')">
+        <div class="level-icon">🦊</div>
+        <h3>საშუალო</h3>
+        <p>უფრო ვრცელი ტექსტები, ახალი სიტყვები
+        და საინტერესო ამბები.</p>
+    </div>
+
+    <div class="level-card hard" onclick="selectLevel('hard')">
+        <div class="level-icon">🦉</div>
+        <h3>რთული</h3>
+        <p>გრძელი ტექსტები, მსჯელობა და
+        აზრის გამოტანის საინტერესო დავალებები.</p>
+    </div>
+
+</div>
+
+<br>
+
+<div class="book-area">
+
+    <section class="book">
+
+        <h2 id="storyTitle">🐰 კურდღლის პატარა თავგადასავალი</h2>
+
+        <div class="book-info" id="storyInfo">
+            მარტივი დონე • საკითხავი ტექსტი
+        </div>
+
+        <div id="readingText"></div>
+
+        <div class="glossary" id="glossary">
+            <strong id="wordTitle"></strong>
+            <p id="wordMeaning"></p>
+        </div>
+
+        <button class="secondary-btn" onclick="speakText()">
+            🔊 მომასმენინე ტექსტი
+        </button>
+
+        <button class="secondary-btn" onclick="stopSpeech()">
+            ⏹ გაჩერება
+        </button>
+
+    </section>
+
+    <aside class="controls">
+
+        <h3>🎨 კითხვის პარამეტრები</h3>
+
+        <div class="control-group">
+            <label>შრიფტის ზომა: <span id="fontValue">19</span> px</label>
+            <input type="range" min="14" max="30" value="19"
+            oninput="changeFont(this.value)">
+        </div>
+
+        <div class="control-group">
+            <label>სტრიქონებს შორის დაშორება</label>
+            <input type="range" min="1.4" max="2.8" step="0.1"
+            value="1.9" oninput="changeSpacing(this.value)">
+        </div>
+
+        <div class="control-group">
+            <label>აირჩიე ფონის ფერი:</label>
+            <div class="color-buttons">
+                <button class="color-btn" style="background:white"
+                onclick="changeBackground('#ffffff')" title="თეთრი"></button>
+
+                <button class="color-btn" style="background:#fff4d8"
+                onclick="changeBackground('#fff4d8')" title="კრემისფერი"></button>
+
+                <button class="color-btn" style="background:#e8f5e9"
+                onclick="changeBackground('#e8f5e9')" title="ღია მწვანე"></button>
+
+                <button class="color-btn" style="background:#eaf3ff"
+                onclick="changeBackground('#eaf3ff')" title="ღია ლურჯი"></button>
+
+                <button class="color-btn" style="background:#f5eaff"
+                onclick="changeBackground('#f5eaff')" title="ღია იისფერი"></button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>📖 ტექსტის სირთულე</label>
+            <button class="secondary-btn" onclick="selectLevel('easy')">მარტივი</button>
+            <button class="secondary-btn" onclick="selectLevel('medium')">საშუალო</button>
+            <button class="secondary-btn" onclick="selectLevel('hard')">რთული</button>
+        </div>
+
+        <button class="primary-btn" onclick="resetSettings()">
+            პარამეტრების აღდგენა
+        </button>
+
+    </aside>
+
+</div>
+
+<section class="quiz-section" id="quiz">
+
+    <h2>🧠 შევამოწმოთ, რამდენად კარგად გაიგე!</h2>
+
+    <p style="margin-bottom:20px;line-height:1.7">
+        ყურადღებით წაიკითხე კითხვა და აირჩიე სწორი პასუხი.
+        თუ გაგიჭირდება, გამოიყენე მინიშნება.
+    </p>
+
+    <div id="questions"></div>
+
+    <button class="primary-btn" onclick="finishQuiz()">
+        დავასრულე! ⭐
+    </button>
+
+    <p id="result" class="feedback"></p>
+
+</section>
+
+<section class="progress-area" id="progress">
+
+    <h2>🏆 ჩემი კითხვის პროგრესი</h2>
+
+    <div class="progress-grid">
+
+        <div class="progress-card">
+            <strong id="totalQuestions">0</strong>
+            შესრულებული დავალება
+        </div>
+
+        <div class="progress-card">
+            <strong id="totalCorrect">0</strong>
+            სწორი პასუხი
+        </div>
+
+        <div class="progress-card">
+            <strong id="totalPoints">0</strong>
+            დაგროვებული ქულა
+        </div>
+
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="progressPercent" style="margin-top:10px;font-weight:bold">
+        0% შესრულებულია
+    </div>
+
+    <div class="badge" id="achievement">
+        🌱 შენი კითხვის მოგზაურობა იწყება!
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <h2>📚 წიგნის სამყარო</h2>
+    <p>ყოველი წაკითხული გვერდი ახალი აღმოჩენაა!</p>
+    <p>იკითხე, იფიქრე, ისწავლე და გაიზარდე! 💜</p>
+</footer>
+
+<script>
+
+// საკითხავი ტექსტები და დავალებები
+
+const stories = {
+
+easy: {
+    title: "🐰 კურდღლის პატარა თავგადასავალი",
+    info: "მარტივი დონე • მოკლე მოთხრობა",
+    paragraphs: [
+        `ერთ მზიან დილას პატარა კურდღელი ტყეში გავიდა.
+        მას სტაფილოების პოვნა სურდა.
+        გზაზე მან პატარა ჩიტი დაინახა.`,
+
+        `ჩიტს ფრთა სტკიოდა და ფრენა არ შეეძლო.
+        კურდღელმა გადაწყვიტა, დახმარებოდა.
+        მან ჩიტი ფრთხილად ბუჩქთან მიიყვანა და წყალი მოუტანა.`,
+
+        `ცოტა ხანში ჩიტმა თავი უკეთ იგრძნო.
+        მან კურდღელს მადლობა გადაუხადა.
+        კურდღელი მიხვდა, რომ მეგობრის დახმარება
+        სტაფილოების პოვნაზე უფრო სასიხარულო იყო.`
+    ],
+    words: {
+        "მზიანი": "დღე, როდესაც მზე ანათებს.",
+        "ფრთხილად": "ისე, რომ რამე არ დაზიანდეს.",
+        "სასიხარულო": "ის, რაც სიხარულს გვანიჭებს."
+    },
+    questions: [
+        {
+            q:"სად წავიდა კურდღელი?",
+            a:["ტყეში","სკოლაში","ზღვაზე"],
+            correct:0,
+            hint:"მოთხრობის პირველ წინადადებას დაუბრუნდი.",
+            explain:"სწორია! კურდღელი ტყეში გავიდა."
+        },
+        {
+            q:"რატომ ვერ დაფრინავდა ჩიტი?",
+            a:["დაიღალა","ფრთა სტკიოდა","ეძინა"],
+            correct:1,
+            hint:"გაიხსენე, რა პრობლემა ჰქონდა ჩიტს.",
+            explain:"ყოჩაღ! ჩიტს ფრთა სტკიოდა."
+        },
+        {
+            q:"როგორ დაეხმარა კურდღელი ჩიტს?",
+            a:["მიატოვა","წყალი მოუტანა","გაექცა"],
+            correct:1,
+            hint:"წაიკითხე მოთხრობის მეორე აბზაცი.",
+            explain:"შესანიშნავია! კურდღელმა ჩიტს წყალი მოუტანა."
+        }
+    ]
+},
+
+medium: {
+    title: "🦊 მელიას დაკარგული რუკა",
+    info: "საშუალო დონე • მოთხრობა",
+    paragraphs: [
+        `ერთ დღეს პატარა მელიამ ტყის ძველ ბილიკზე
+        უცნაური რუკა იპოვა. რუკაზე მონიშნული იყო
+        ადგილი, სადაც საუკუნეების წინ დიდი მუხა იდგა.`,
+
+        `მელიას ძალიან გაუკვირდა, რადგან ამ ადგილას
+        ახლა მხოლოდ პატარა ნერგი იზრდებოდა.
+        მან ტყის მეგობრები შეკრიბა და რუკის
+        საიდუმლოს ამოხსნა გადაწყვიტა.`,
+
+        `მეგობრებმა გაიგეს, რომ ძველი მუხა ქარიშხალს
+        დაეზიანებინა, მაგრამ მისგან ახალი ნერგი
+        გაზრდილიყო. ყველამ გადაწყვიტა, პატარა ხე
+        დაეცვა და მისთვის წყალი რეგულარულად მიეწოდებინა.`,
+
+        `მელიამ მიხვდა, რომ ბუნების დაცვა ყველას
+        პასუხისმგებლობაა და პატარა ზრუნვასაც
+        დიდი შედეგის მოტანა შეუძლია.`
+    ],
+    words: {
+        "მონიშნული": "განსაკუთრებული ნიშნით აღნიშნული.",
+        "ნერგი": "ახლად ამოსული პატარა ხე.",
+        "პასუხისმგებლობა": "საკუთარი საქმისა და მოვალეობის შესრულება.",
+        "რეგულარულად": "განსაზღვრული დროის მონაკვეთებში, განმეორებით."
+    },
+    questions: [
+        {
+            q:"რა იპოვა მელიამ ტყის ბილიკზე?",
+            a:["ძველი რუკა","სათამაშო","წიგნი"],
+            correct:0,
+            hint:"გაიხსენე მოთხრობის დასაწყისი.",
+            explain:"სწორია! მელიამ ძველი რუკა იპოვა."
+        },
+        {
+            q:"რა მოხდა ძველ მუხასთან?",
+            a:["გაქრა ტყე","ქარიშხალმა დააზიანა","ცხოველებმა მოჭრეს"],
+            correct:1,
+            hint:"მოძებნე აბზაცი, სადაც მეგობრები საიდუმლოს იგებენ.",
+            explain:"სწორია! ძველი მუხა ქარიშხალმა დააზიანა."
+        },
+        {
+            q:"რა გადაწყვიტეს მეგობრებმა?",
+            a:["ტყის დატოვება","ნერგის დაცვა","რუკის გადაგდება"],
+            correct:1,
+            hint:"რა გააკეთეს მათ პატარა ხის დასახმარებლად?",
+            explain:"ყოჩაღ! მათ ნერგის დაცვა გადაწყვიტეს."
+        },
+        {
+            q:"რა არის მოთხრობის მთავარი სათქმელი?",
+            a:["ყველაფერი მარტივად ხდება","ბუნებაზე ზრუნვა მნიშვნელოვანია","რუკები უსარგებლოა"],
+            correct:1,
+            hint:"დაფიქრდი, რა ისწავლა მელიამ ბოლოს.",
+            explain:"შესანიშნავია! ბუნების დაცვა ყველას პასუხისმგებლობაა."
+        }
+    ]
+},
+
+hard: {
+    title: "🦉 პატარა სოფლის დიდი საიდუმლო",
+    info: "რთული დონე • გააზრებული კითხვა",
+    paragraphs: [
+        `მაღალი მთების ძირში პატარა სოფელი მდებარეობდა.
+        სოფლის მცხოვრებლები ყოველთვის ამაყობდნენ
+        თავიანთი სუფთა მდინარით, რომელიც სახლებს
+        სასმელი წყლით ამარაგებდა.`,
+
+        `ერთ ზაფხულს სოფლის ბავშვებმა შეამჩნიეს,
+        რომ მდინარის წყალი თანდათან იმღვრეოდა.
+        უფროსებს თავიდან ეგონათ, რომ ეს მხოლოდ
+        ძლიერი წვიმების შედეგი იყო, მაგრამ ბავშვებმა
+        დაკვირვება განაგრძეს.`,
+
+        `მათ მდინარის სხვადასხვა მონაკვეთი შეისწავლეს
+        და აღმოაჩინეს, რომ ერთ ადგილას ნარჩენები
+        გროვდებოდა. ბავშვებმა თავიანთი დაკვირვებები
+        ჩაიწერეს და სოფლის კრებაზე წარადგინეს.`,
+
+        `სოფლის მცხოვრებლებმა გადაწყვიტეს,
+        მდინარის მიმდებარე ტერიტორია გაესუფთავებინათ,
+        ნარჩენების ურნები დაედგათ და წყლის მდგომარეობა
+        პერიოდულად შეემოწმებინათ.`,
+
+        `ბავშვებმა მნიშვნელოვანი რამ გაიგეს:
+        პრობლემის გადაჭრა მხოლოდ სურვილს არ მოითხოვს.
+        საჭიროა დაკვირვება, მტკიცებულებების შეგროვება
+        და ადამიანების თანამშრომლობა.`
+    ],
+    words: {
+        "ამარაგებდა": "აწვდიდა საჭირო რაოდენობის წყალს ან სხვა რესურსს.",
+        "იმღვრეოდა": "სუფთა და გამჭვირვალე აღარ იყო.",
+        "მონაკვეთი": "გზის, მდინარის ან სხვა სივრცის გარკვეული ნაწილი.",
+        "მტკიცებულება": "ფაქტი ან მონაცემი, რომელიც მოსაზრებას ადასტურებს.",
+        "პერიოდულად": "დროის გარკვეული შუალედების შემდეგ."
+    },
+    questions: [
+        {
+            q:"რა პრობლემა შენიშნეს ბავშვებმა?",
+            a:["მდინარე დაშრა","წყალი იმღვრეოდა","სოფელში წვიმა შეწყდა"],
+            correct:1,
+            hint:"მეორე აბზაცში აღწერილია მათი დაკვირვება.",
+            explain:"სწორია! ბავშვებმა შენიშნეს, რომ მდინარის წყალი იმღვრეოდა."
+        },
+        {
+            q:"რატომ განაგრძეს ბავშვებმა დაკვირვება?",
+            a:["სურდათ პრობლემის მიზეზის გაგება","მდინარეში თამაში უნდოდათ","სახლში წასვლა დაავიწყდათ"],
+            correct:0,
+            hint:"გაიხსენე, რა გააკეთეს ბავშვებმა უფროსების პირველი ვარაუდის შემდეგ.",
+            explain:"ყოჩაღ! მათ პრობლემის რეალური მიზეზის გარკვევა სურდათ."
+        },
+        {
+            q:"როგორ წარადგინეს ბავშვებმა აღმოჩენილი პრობლემა?",
+            a:["სოფლის კრებაზე","სკოლის ეზოში","მდინარის პირას თამაშით"],
+            correct:0,
+            hint:"წაიკითხე მესამე აბზაცის ბოლო წინადადება.",
+            explain:"სწორია! ბავშვებმა დაკვირვებები სოფლის კრებაზე წარადგინეს."
+        },
+        {
+            q:"რომელი უნარები დაეხმარა ბავშვებს პრობლემის გადაჭრაში?",
+            a:["მხოლოდ დამახსოვრება","დაკვირვება და თანამშრომლობა","მხოლოდ სწრაფი კითხვა"],
+            correct:1,
+            hint:"ყურადღება მიაქციე მოთხრობის ბოლო წინადადებებს.",
+            explain:"შესანიშნავია! მათ გამოიყენეს დაკვირვება, მტკიცებულებები და თანამშრომლობა."
+        }
+    ]
+}
+
+};
+
+let currentLevel = "easy";
+let answered = {};
+let correctAnswers = 0;
+let totalAnswered = 0;
+let totalPoints = 0;
+
+// შენახული პროგრესი
+
+let saved = JSON.parse(localStorage.getItem("bookWorldProgress") || "{}");
+
+function saveProgress() {
+    localStorage.setItem("bookWorldProgress", JSON.stringify(saved));
+}
+
+// ტექსტის ჩვენება
+
+function renderStory() {
+    const story = stories[currentLevel];
+
+    document.getElementById("storyTitle").textContent = story.title;
+    document.getElementById("storyInfo").textContent = story.info;
+
+    let html = "";
+
+    story.paragraphs.forEach(paragraph => {
+        let formatted = paragraph;
+
+        Object.keys(story.words).forEach(word => {
+            const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            formatted = formatted.replace(
+                new RegExp(escaped,"g"),
+                `<span class="word" onclick="showWord('${word}')">${word}</span>`
+            );
+        });
+
+        html += `<p>${formatted}</p>`;
+    });
+
+    document.getElementById("readingText").innerHTML = html;
+
+    renderQuestions();
+}
+
+// სირთულის არჩევა
+
+function selectLevel(level) {
+    currentLevel = level;
+    answered = {};
+    stopSpeech();
+
+    document.querySelectorAll(".level-card").forEach(card => {
+        card.classList.remove("active");
+    });
+
+    const index = ["easy","medium","hard"].indexOf(level);
+    document.querySelectorAll(".level-card")[index].classList.add("active");
+
+    document.getElementById("result").textContent = "";
+
+    renderStory();
+}
+
+// უცნობი სიტყვები
+
+function showWord(word) {
+    const meaning = stories[currentLevel].words[word];
+
+    document.getElementById("wordTitle").textContent = "📖 " + word;
+    document.getElementById("wordMeaning").textContent = meaning;
+
+    const box = document.getElementById("glossary");
+    box.style.display = "block";
+
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+// კითხვის პარამეტრები
+
+function changeFont(value) {
+    document.getElementById("readingText").style.fontSize = value + "px";
+    document.getElementById("fontValue").textContent = value;
+}
+
+function changeSpacing(value) {
+    document.getElementById("readingText").style.lineHeight = value;
+}
+
+function changeBackground(color) {
+    document.getElementById("readingText").style.background = color;
+}
+
+function resetSettings() {
+    document.getElementById("readingText").style.fontSize = "19px";
+    document.getElementById("readingText").style.lineHeight = "1.9";
+    document.getElementById("readingText").style.background = "#ffffff";
+    document.querySelector('input[type="range"]').value = 19;
+    document.getElementById("fontValue").textContent = "19";
+
+    const sliders = document.querySelectorAll('input[type="range"]');
+    sliders[0].value = 19;
+    sliders[1].value = 1.9;
+}
+
+// ტექსტის გახმოვანება
+
+function speakText() {
+    if (!("speechSynthesis" in window)) {
+        alert("ამ ბრაუზერს ტექსტის გახმოვანების ფუნქცია არ აქვს.");
+        return;
+    }
+
+    stopSpeech();
+
+    const text = document.getElementById("readingText").innerText;
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "ka-GE";
+    speech.rate = 0.85;
+
+    speechSynthesis.speak(speech);
+}
+
+function stopSpeech() {
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+}
+
+// დავალებების ჩვენება
+
+function renderQuestions() {
+    const questions = stories[currentLevel].questions;
+    const container = document.getElementById("questions");
+
+    container.innerHTML = "";
+
+    questions.forEach((item,index) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        const title = document.createElement("h3");
+        title.textContent = (index+1) + ". " + item.q;
+        div.appendChild(title);
+
+        const answers = document.createElement("div");
+        answers.className = "answers";
+
+        item.a.forEach((answer,i) => {
+
+            const btn = document.createElement("button");
+            btn.className = "answer";
+            btn.textContent = answer;
+
+            if (answered[index] !== undefined) {
+                btn.disabled = true;
+
+                if (i === item.correct) {
+                    btn.classList.add("correct");
+                } else if (i === answered[index]) {
+                    btn.classList.add("wrong");
+                }
+            }
+
+            btn.onclick = () => checkAnswer(index,i);
+
+            answers.appendChild(btn);
+        });
+
+        div.appendChild(answers);
+
+        const hintButton = document.createElement("button");
+        hintButton.className = "hint-btn";
+        hintButton.textContent = "💡 მინიშნება";
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = "💡 " + item.hint;
+
+        hintButton.onclick = () => {
+            hint.style.display =
+                hint.style.display === "block" ? "none" : "block";
+        };
+
+        div.appendChild(hintButton);
+        div.appendChild(hint);
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = "feedback-" + index;
+
+        if (answered[index] !== undefined) {
+            feedback.textContent = answered[index] === item.correct
+                ? "🌟 " + item.explain
+                : "💜 " + "სცადე შემდეგ კითხვაზე! სწორი პასუხია: " + item.a[item.correct];
+        }
+
+        div.appendChild(feedback);
+        container.appendChild(div);
+    });
+}
+
+// პასუხის შემოწმება
+
+function checkAnswer(questionIndex,answerIndex) {
+
+    if (answered[questionIndex] !== undefined) return;
+
+    const question = stories[currentLevel].questions[questionIndex];
+
+    answered[questionIndex] = answerIndex;
+
+    totalAnswered++;
+    saved.answered = (saved.answered || 0) + 1;
+
+    const isCorrect = answerIndex === question.correct;
+
+    if (isCorrect) {
+        correctAnswers++;
+        totalPoints += 10;
+
+        saved.correct = (saved.correct || 0) + 1;
+        saved.points = (saved.points || 0) + 10;
+    }
+
+    saveProgress();
+    renderQuestions();
+    updateProgress();
+
+    if (isCorrect) {
+        document.getElementById("feedback-" + questionIndex).textContent =
+            "🎉 " + question.explain;
+    } else {
+        document.getElementById("feedback-" + questionIndex).textContent =
+            "💜 არაუშავს! სწორი პასუხია: " + question.a[question.correct] +
+            ". შეგიძლია ტექსტს კიდევ ერთხელ დაუბრუნდე.";
+    }
+}
+
+// დავალების დასრულება
+
+function finishQuiz() {
+
+    const count = stories[currentLevel].questions.length;
+    const completed = Object.keys(answered).length;
+
+    const result = document.getElementById("result");
+
+    if (completed < count) {
+        result.textContent =
+            "📚 ჯერ ყველა კითხვას არ უპასუხე. განაგრძე და აუცილებლად გამოგივა!";
+        return;
+    }
+
+    const correct = Object.keys(answered).filter(
+        index => answered[index] === stories[currentLevel].questions[index].correct
+    ).length;
+
+    const percentage = Math.round(correct/count*100);
+
+    let message = "";
+
+    if (percentage === 100) {
+        message = "🏆 საოცარი შედეგია! შენ ნამდვილი წიგნის მკვლევარი ხარ!";
+    } else if (percentage >= 60) {
+        message = "🌟 ძალიან კარგი მცდელობაა! კიდევ ცოტა და ყველაფერი გამოგივა!";
+    } else {
+        message = "💜 არ დანებდე! ხელახლა წაიკითხე მოთხრობა და ისევ სცადე!";
+    }
+
+    result.textContent = message + " შენი შედეგია: " +
+        correct + "/" + count + " (" + percentage + "%).";
+
+    if (percentage === 100) {
+        saved.badges = (saved.badges || 0) + 1;
+        saveProgress();
+        updateProgress();
+    }
+}
+
+// პროგრესის განახლება
+
+function updateProgress() {
+
+    const questions = saved.answered || 0;
+    const correct = saved.correct || 0;
+    const points = saved.points || 0;
+
+    document.getElementById("totalQuestions").textContent = questions;
+    document.getElementById("totalCorrect").textContent = correct;
+    document.getElementById("totalPoints").textContent = points;
+
+    const percent = questions > 0
+        ? Math.round(correct/questions*100)
+        : 0;
+
+    document.getElementById("progressFill").style.width = percent + "%";
+
+    document.getElementById("progressPercent").textContent =
+        percent + "% სწორი პასუხები";
+
+    let achievement = "🌱 შენი კითხვის მოგზაურობა იწყება!";
+
+    if (points >= 100) {
+        achievement = "🏆 ოქროს მკითხველი!";
+    } else if (points >= 50) {
+        achievement = "🥇 წიგნების მკვლევარი!";
+    } else if (points >= 20) {
+        achievement = "⭐ აქტიური მკითხველი!";
+    } else if (points >= 10) {
+        achievement = "🌟 პირველი ნაბიჯი გადადგმულია!";
+    }
+
+    document.getElementById("achievement").textContent = achievement;
+}
+
+// საწყისი გაშვება
+
+renderStory();
+updateProgress();
+
+</script>
+
+</body>
+</html>
